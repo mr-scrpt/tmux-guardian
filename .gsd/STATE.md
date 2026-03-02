@@ -1,20 +1,27 @@
 # STATE.md — Project Memory
 
-> **Last Updated**: 2026-03-02T16:39:00+02:00
+> **Last Updated**: 2026-03-02T16:48:00+02:00
 
 ## Current Position
-- **Phase**: Not started
-- **Next Action**: `/plan 1` — Create Phase 1 execution plan
+- **Phase**: 1 — Foundation & Architecture
+- **Task**: Planning complete
+- **Status**: Ready for execution
+
+## Next Steps
+1. `/execute 1` — Run all Phase 1 plans
+
+## Plans
+- `1-PLAN.md` — Project setup + logger + flock + atomic-writer (3 tasks)
+- `2-PLAN.md` — Domain types + validator + tmux-client + collector (2 tasks)
 
 ## Key Decisions
 - Wrapper approach over resurrect (no fork)
+- **Custom save replaces save.sh** — atomic write, same TSV format
 - Event-driven saves (no continuum timer)
-- Any language/runtime acceptable — choose by reliability
+- Bun runtime (fast cold start, TypeScript, fsync support)
 - Linux-only (systemd, flock, inotify OK)
 
 ## Known Issues
-- tmux-resurrect save.sh does non-atomic writes (> then >> redirects)
-- continuum_save.sh runs save in background (&) with no completion tracking
-- tmux_safe_save uses mkdir-based lock (not flock, no deadlock protection)
-- systemd TimeoutStopSec=30 may not be enough for large pane contents
-- tmux-keeper references in tmux_core.ts are dead code
+- tmux-resurrect save.sh does non-atomic writes → replaced by our tmux-collector
+- tmux_safe_save uses mkdir-based lock → replaced by flock
+- tmux-keeper references in tmux_core.ts are dead code → will be removed
