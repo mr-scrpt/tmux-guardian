@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-import { launchSession, SessionBlueprint } from "./tmux_core";
+import { launchSession, type SessionBlueprint } from "../src/cli/launcher";
 
 const BASE_PATH = "~/Hellkitchen/dotfile";
 
