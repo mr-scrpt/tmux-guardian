@@ -39,3 +39,20 @@
 **Status**: ✅ Complete
 **Objective**: End-to-end тестирование всех сценариев, stress-тесты race conditions, финальная полировка
 **Requirements**: All success criteria from SPEC pass, stress test concurrent saves, shutdown simulation
+
+### Phase 6: TPM Plugin Packaging & Open Source Ready
+**Status**: ✅ Complete
+**Objective**: Упаковать Guardian как TPM плагин, реализовать скрипт инсталляции демона systemd и исправить CWD лаунчеров.
+**Requirements**: 
+- Перенос файлов для соответствия структуре TPM плагина (`*.tmux` скрипты).
+- Написание `install.sh` для автоматического симлинка `tmux.service` и `guardian.ts` бинарников.
+- Отделение `tconf`/`tdev` в приватную зону пользователя (вне плагина).
+- Исправление бага `tmux new-window` (окна создаются в $HOME вместо целевых папок).
+
+### Phase 7: Security Hardening & GitHub Release
+**Status**: 🏃 In Progress
+**Objective**: Подготовить пакет к публикации, написать документацию и выложить на GitHub.
+**Requirements**: 
+- Удалить небезопасный экспорт глобального `$PATH` из `tmux.service`, оставив только директорию с `bun`.
+- Написать `README.md` с инструкцией по установке через TPM.
+- Использовать `gh repo create` для создания репозитория и пуша кода.

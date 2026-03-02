@@ -100,20 +100,30 @@ export class RestoreUseCase {
             }
 
             this.logger.info("Invoking resurrect restore script");
+
+            // Re-resolve the tmux socket path to ensure background restore scripts target the right server
+            const socketPath = await this.tmux.exec(["display-message", "-p", "#{socket_path}"]);
+
             const proc = Bun.spawn([restoreScript], {
                 // Run quietly, but capture Output if needed
                 stdout: "pipe",
                 stderr: "pipe",
+                env: {
+                    ...process.env,
+                    TMUX: socketPath,
+                }
             });
 
             const exitCode = await proc.exited;
+            const stdout = await new Response(proc.stdout).text();
+            const stderr = await new Response(proc.stderr).text();
+
             if (exitCode !== 0) {
-                const stderr = await new Response(proc.stderr).text();
-                this.logger.error("tmux-resurrect restore.sh failed", { exitCode, stderr: stderr.trim() });
+                this.logger.error("tmux-resurrect restore.sh failed", { exitCode, stdout: stdout.trim(), stderr: stderr.trim() });
                 return false;
             }
 
-            this.logger.info("resurrect restore script completed successfully");
+            this.logger.info("resurrect restore script completed", { stdout: stdout.trim(), stderr: stderr.trim() });
 
             // 5. Cleanup dummy session if needed
             const sessionCount = await this.tmux.sessionCount();
