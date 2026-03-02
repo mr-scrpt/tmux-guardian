@@ -1,19 +1,17 @@
 # STATE.md — Project Memory
 
-> **Last Updated**: 2026-03-02T18:15:00+02:00
+> **Last Updated**: 2026-03-02T18:16:00+02:00
 
 ## Current Position
-- **Phase**: 4 — Session Launcher Integration
-- **Task**: Planning complete
-- **Status**: Ready for execution
+- **Phase**: 4 — Session Launcher Integration (completed)
+- **Task**: All Phase 4 execution tasks complete
+- **Status**: Verified
+
+## Last Session Summary
+Phase 4 executed successfully.
+Rewrote the core launcher into `launcher.ts`.
+Implemented Guardian's native `save-exclusive` file lock for blocking background hook storms directly during custom session deployment (`tdev`/`tconf`).
+Re-wired local development shortcut tools to point directly to the native TS solution. Deleted obsolete `bin/tmux_core.ts` and `tmux-keeper` locks.
 
 ## Next Steps
-1. `/execute 4` — Run all Phase 4 plans
-
-## Plans
-- `1-PLAN.md` (Wave 1): `Session Launcher Adapter` replacing `tmux_core.ts` with `src/cli/launcher.ts`.
-- `2-PLAN.md` (Wave 2): `Integration & Cleanup` updating `tdev`/`tconf` and deleting `tmux_core.ts`.
-
-## Key Decisions
-- Utilize the `save-exclusive` lock during session creation inside `launcher.ts`. This natively pauses the background `save-worker` from triggering saves while `tmux new-window` and `send-keys` are aggressively firing hooks.
-- Added explicit trigger `saveUseCase.triggerSave()` after unlock to ensure the finalized session state is saved immediately.
+1. Proceed to Phase 5: Verification & Hardening (`/plan 5`)

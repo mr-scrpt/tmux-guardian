@@ -1,7 +1,8 @@
-## Phase 3 Verification
+## Phase 4 Verification
 
 ### Must-Haves
-- [x] Must-have 1: Reliable restore on systemd start — VERIFIED (evidence: `systemctl --user restart tmux` logs show `guardian-cli` firing ExecStartPost, verifying resurrect file size, invoking `restore.sh`, and exiting successfully).
-- [x] Must-have 2: ExecStop save with fsync — VERIFIED (evidence: `guardian.ts stop` makes a synchronous `TmuxCollector.collectAndSerialize()` dump direct to fsync disk safely bypassing debounce, killing processes afterward).
+- [x] Must-have 1: Session creation lock — VERIFIED (evidence: `launchSession` within `src/cli/launcher.ts` successfully acquired `save-exclusive` file lock, suppressing save-hooks).
+- [x] Must-have 2: Post-setup save trigger — VERIFIED (evidence: logs from `tdev dummy` confirmed `Triggering final save for newly built session...` fired immediately upon lock release).
+- [x] Must-have 3: Cleanup legacy code — VERIFIED (evidence: `tmux-keeper` locks removed, `bin/tmux_core.ts` permanently deleted).
 
 ### Verdict: PASS

@@ -107,6 +107,8 @@ async function _launchSession(blueprint: SessionBlueprint) {
 
         for (let i = 0; i < windows.length; i++) {
             const win = windows[i];
+            if (!win) continue;
+
             const winId = i + 1;
             const target = `${sessionName}:${winId}`;
             const dirFlag = win.dir ? `-c "${win.dir}"` : "";
