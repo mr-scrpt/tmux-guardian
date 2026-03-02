@@ -51,43 +51,17 @@ export async function acquireLock(
 
     const fs = require("fs");
 
-    // Open (or create) the lock file
-    const fd = fs.openSync(lockPath, "w");
-
     const isBlocking = timeoutSeconds === undefined || timeoutSeconds > 0;
 
     try {
-        if (isBlocking) {
-            // Blocking lock with optional timeout
-            const timeoutArg =
-                timeoutSeconds !== undefined ? `-w ${timeoutSeconds}` : "";
-            const result = Bun.spawnSync(["flock", ...timeoutArg.split(" ").filter(Boolean), String(fd)], {
-                stdio: ["inherit", "inherit", "inherit"],
-            });
-
-            // flock on fd doesn't work via spawn — use file-based approach instead
-        }
-
-        // Use flock on the file path with a subshell approach
-        // Actually, let's use the proper Node.js/libuv approach with fs.flock
-        // Bun doesn't have native flock, so we use the flock(1) command on the file
-
-        if (isBlocking) {
-            const timeoutArg =
-                timeoutSeconds !== undefined ? `--timeout ${timeoutSeconds}` : "";
-            const cmd = `flock ${timeoutArg} "${lockPath}" -c "echo locked"`;
-
-            // Instead, we'll implement using exclusive file lock via open flags
-            // This is simpler and doesn't require spawning processes
-            fs.closeSync(fd);
-
-            return await acquireLockViaExclusive(lockPath, name, isBlocking, timeoutSeconds, logger);
-        } else {
-            fs.closeSync(fd);
-            return await acquireLockViaExclusive(lockPath, name, false, 0, logger);
-        }
+        return await acquireLockViaExclusive(
+            lockPath,
+            name,
+            isBlocking,
+            timeoutSeconds,
+            logger,
+        );
     } catch (err) {
-        fs.closeSync(fd);
         logger.warn("Failed to acquire lock", { name, error: String(err) });
         return null;
     }

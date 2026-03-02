@@ -1,27 +1,20 @@
 # STATE.md — Project Memory
 
-> **Last Updated**: 2026-03-02T16:48:00+02:00
+> **Last Updated**: 2026-03-02T17:01:00+02:00
 
 ## Current Position
-- **Phase**: 1 — Foundation & Architecture
-- **Task**: Planning complete
-- **Status**: Ready for execution
+- **Phase**: 1 — Foundation & Architecture (completed)
+- **Task**: All tasks complete
+- **Status**: Verified
+
+## Last Session Summary
+Phase 1 executed successfully. 2 plans, 5 tasks completed. Found and fixed two issues during testing: EEXIST handling in `file-lock.ts` and headless state fetching (`client_session`) in `tmux-client.ts`. Built and executed an integration test for `TmuxCollector` to confirm exact stdout compatibility with resurrect syntax.
 
 ## Next Steps
-1. `/execute 1` — Run all Phase 1 plans
-
-## Plans
-- `1-PLAN.md` — Project setup + logger + flock + atomic-writer (3 tasks)
-- `2-PLAN.md` — Domain types + validator + tmux-client + collector (2 tasks)
+1. Proceed to Phase 2: Event-Driven Save Engine (`/plan 2`)
 
 ## Key Decisions
 - Wrapper approach over resurrect (no fork)
-- **Custom save replaces save.sh** — atomic write, same TSV format
-- Event-driven saves (no continuum timer)
-- Bun runtime (fast cold start, TypeScript, fsync support)
-- Linux-only (systemd, flock, inotify OK)
-
-## Known Issues
-- tmux-resurrect save.sh does non-atomic writes → replaced by our tmux-collector
-- tmux_safe_save uses mkdir-based lock → replaced by flock
-- tmux-keeper references in tmux_core.ts are dead code → will be removed
+- Custom save replaces save.sh (single pass generation -> atomic write via temp file)
+- Bun runtime for speed and JS APIs (used O_EXCL fd flag for locking, removing spawn dependencies)
+- Typed DOM-like `Validator` layer for resurrect logic guarantees

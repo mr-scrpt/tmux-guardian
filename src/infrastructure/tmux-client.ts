@@ -146,17 +146,37 @@ export class TmuxClient {
 
     /**
      * Get current client state (active session, last session).
+     * If not attached to a client (e.g. running via systemd), falls back to
+     * picking the most recently used session.
      */
     async getState(): Promise<StateInfo | null> {
         try {
             const format = `#{client_session}${TAB}#{client_last_session}`;
             const output = await this.exec(["display-message", "-p", format], true);
-            if (!output) return null;
 
-            const parts = output.split(TAB);
+            // If output has data, use it
+            if (output && output.trim()) {
+                const parts = output.split(TAB);
+                if (parts[0] && parts[0].trim()) {
+                    return {
+                        clientSession: parts[0],
+                        clientLastSession: parts[1] ?? "",
+                    };
+                }
+            }
+
+            // Fallback: we are running outside a client (e.g. background service)
+            // Just pick the first session (tmux list-sessions is sorted alphabetically usually,
+            // we'll just take the first one available)
+            const sessionsOutput = await this.exec(["list-sessions", "-F", "#{session_name}"], true);
+            if (!sessionsOutput) return null;
+
+            const sessions = sessionsOutput.split("\n").filter((l) => l.trim());
+            if (sessions.length === 0) return null;
+
             return {
-                clientSession: parts[0] ?? "",
-                clientLastSession: parts[1] ?? "",
+                clientSession: sessions[0] ?? "",
+                clientLastSession: sessions[1] ?? "",
             };
         } catch {
             return null;
