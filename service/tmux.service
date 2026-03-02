@@ -16,10 +16,10 @@ KillMode=control-group
 ExecStart=/usr/bin/tmux new-session -d -s systemd-init
 
 # 2. Менеджер восстанавливает сессии (Явный вызов bun из mise)
-ExecStartPost=%h/.local/share/mise/shims/bun %h/Hellkitchen/dotfile/bin/.config/bin/tmanager restore
+ExecStartPost=%h/.local/share/mise/shims/bun %h/Hellkitchen/solution/tmux/src/cli/guardian.ts start
 
 # 3. Менеджер сохраняет сессии перед выключением (Явный вызов bun из mise)
-ExecStop=%h/.local/share/mise/shims/bun %h/Hellkitchen/dotfile/bin/.config/bin/tmanager stop
+ExecStop=%h/.local/share/mise/shims/bun %h/Hellkitchen/solution/tmux/src/cli/guardian.ts stop
 
 Restart=on-failure
 
