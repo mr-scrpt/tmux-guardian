@@ -26,7 +26,7 @@
 **Requirements**: Tmux hook integration, event coalescing/debounce, resurrect wrapper
 
 ### Phase 3: Systemd Lifecycle Manager
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 **Objective**: Переписать tmanager и tmux.service для надёжного save-on-stop и restore-on-start
 **Requirements**: ExecStop save with fsync, ExecStartPost restore, systemd-init session management
 

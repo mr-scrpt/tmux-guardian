@@ -1,21 +1,21 @@
 # STATE.md — Project Memory
 
-> **Last Updated**: 2026-03-02T17:50:00+02:00
+> **Last Updated**: 2026-03-02T18:08:00+02:00
 
 ## Current Position
-- **Phase**: 3 — Systemd Lifecycle Manager
-- **Task**: Planning complete
-- **Status**: Ready for execution
+- **Phase**: 3 — Systemd Lifecycle Manager (completed)
+- **Task**: All Phase 3 execution tasks complete
+- **Status**: Verified
+
+## Last Session Summary
+Phase 3 executed successfully.
+Implemented `RestoreUseCase` with built-in validation preventing corrupt `restore.sh` load-ins. 
+Implemented `LifecycleService` handling safe synchronous shutdown via `guardian-cli`.
+Modified `tmux.service` to utilize `guardian.ts` start/stop instead of old bash code, verified via live `systemctl restart tmux` run.
 
 ## Next Steps
-1. `/execute 3` — Run all Phase 3 plans
-
-## Plans
-- `1-PLAN.md` (Wave 1): `RestoreUseCase`, `LifecycleService`, `guardian.ts` CLI.
-- `2-PLAN.md` (Wave 2): Integrate `guardian.ts` into systemd `tmux.service`.
+1. Proceed to Phase 4: Session Launcher Integration (`/plan 4`)
 
 ## Key Decisions
-- No more sleep hacks in the manager, wait on exit natively.
-- Guardian CLI exposes explicit commands (`start`, `stop`) matching systemd lifecycle verbs.
-- `RestoreUseCase` validates existing resurrect dump before restoring and gracefully kills the empty dummy session.
-- `LifecycleService` executes a final fsync save to disk bypassing the debounce queue on stop.
+- No `sleep 4` inside stopping script — `handleStop` halts exclusively when `atomicWrite` confirms disk-fsync.
+- Used structured json `logger` to trace daemon events visibly from journalctl.

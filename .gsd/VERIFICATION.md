@@ -1,7 +1,7 @@
-## Phase 2 Verification
+## Phase 3 Verification
 
 ### Must-Haves
-- [x] Must-have 1: Hook Storm Protection — VERIFIED (evidence: `SaveUseCase.test.ts` passes, manual test generates single file despite multiple hooks and `save-hook` exits immediately without waiting)
-- [x] Must-have 2: Tmux configuration — VERIFIED (evidence: `tmux.conf` contains `bun run ... save-hook.ts` and no calls to continuum. Live `tmux show-hooks` config matches)
+- [x] Must-have 1: Reliable restore on systemd start — VERIFIED (evidence: `systemctl --user restart tmux` logs show `guardian-cli` firing ExecStartPost, verifying resurrect file size, invoking `restore.sh`, and exiting successfully).
+- [x] Must-have 2: ExecStop save with fsync — VERIFIED (evidence: `guardian.ts stop` makes a synchronous `TmuxCollector.collectAndSerialize()` dump direct to fsync disk safely bypassing debounce, killing processes afterward).
 
 ### Verdict: PASS
