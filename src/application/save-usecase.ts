@@ -164,6 +164,13 @@ export class SaveUseCase {
             const collector = new TmuxCollector(undefined, this.logger);
             const content = await collector.collectAndSerialize();
 
+            if (content.length < 100) {
+                this.logger.warn("Collected state is suspiciously small. Server may be dead. Skipping background save.", {
+                    contentSize: content.length,
+                });
+                return;
+            }
+
             // 2. Generate filename (YYYYMMDDTHHMMSS format like resurrect)
             const now = new Date();
             const pad = (n: number) => n.toString().padStart(2, "0");
