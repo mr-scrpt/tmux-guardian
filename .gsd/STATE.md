@@ -1,25 +1,21 @@
 # STATE.md — Project Memory
 
-> **Last Updated**: 2026-03-02T17:35:00+02:00
+> **Last Updated**: 2026-03-02T17:45:00+02:00
 
 ## Current Position
-- **Phase**: 2 — Event-Driven Save Engine
-- **Task**: Planning complete
-- **Status**: Ready for execution
+- **Phase**: 2 — Event-Driven Save Engine (completed)
+- **Task**: All Phase 2 execution tasks complete
+- **Status**: Verified
+
+## Last Session Summary
+Phase 2 executed successfully. 
+Defined `SaveUseCase` with an atomic non-blocking `triggerSave` and detached background `save-worker.ts` implementation for deep *hook storm* protection.
+Integrated `save-hook.ts` into `tmux.conf` onto 7 essential events (e.g. `session-created`, `window-linked`) bypassing the bash legacy code and deprecated `tmux-continuum`.
 
 ## Next Steps
-1. `/execute 2` — Run all Phase 2 plans
-
-## Plans
-- `1-PLAN.md` (Wave 1): `save-usecase.ts` and `save-hook.ts`/`save-worker.ts` with file-based locking/debounce.
-- `2-PLAN.md` (Wave 2): Integrate new hooks into `config/tmux.conf`, remove continuum and old bash save hooks.
+1. Proceed to Phase 3: Daemon & Recovery system (`/plan 3`)
 
 ## Key Decisions
-- Wrapper approach over resurrect (no fork)
-- Custom save replaces save.sh (single pass generation -> atomic write via temp file)
-- Hook Storm Protection: detached worker spawned by hook, debouncing via `.pending` file flag and blocking `flock`.
-- Bun runtime for speed and JS APIs.
-- Typed DOM-like `Validator` layer for resurrect logic guarantees.
-
-## Known Issues
-- Systemd hook for `ExecStop` not yet implemented (will be in Phase 3 `guardian.ts`).
+- Non-blocking entry points: Hook script simply touches `.pending` flag and immediately fires the worker, exiting in ~8ms.
+- Serialization and debounce handled entirely inside the background worker via an exclusive file lock + 300ms sleep wait state.
+- Purged timer-based saving completely in favor of purely event-driven workflows.

@@ -1,12 +1,7 @@
-## Phase 1 Verification
+## Phase 2 Verification
 
-### Automated Tests
-- [x] Validator tests (`bun test src/domain/validator.test.ts`): 8/8 pass
-- [x] Atomic Writer tests (`bun test src/infrastructure/atomic-writer.test.ts`): 2/2 pass
-- [x] File Lock tests (`bun test src/infrastructure/file-lock.test.ts`): 2/2 pass
-
-### Manual Verification
-- [x] Tmux Collector correctly builds resurrect-compatible TSV output without incremental parsing
-- [x] No `timeout` issues on missing `client_session` during headless collection
+### Must-Haves
+- [x] Must-have 1: Hook Storm Protection — VERIFIED (evidence: `SaveUseCase.test.ts` passes, manual test generates single file despite multiple hooks and `save-hook` exits immediately without waiting)
+- [x] Must-have 2: Tmux configuration — VERIFIED (evidence: `tmux.conf` contains `bun run ... save-hook.ts` and no calls to continuum. Live `tmux show-hooks` config matches)
 
 ### Verdict: PASS
