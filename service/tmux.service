@@ -1,0 +1,27 @@
+[Unit]
+Description=Tmux Server Orchestrator
+Documentation=man:tmux(1)
+After=network.target local-fs.target
+
+[Service]
+Type=forking
+Environment=DISPLAY=:0
+Environment=PATH=%h/.local/share/mise/shims:%h/Hellkitchen/dotfile/bin/.config/bin:/usr/local/bin:/usr/bin:/bin
+
+# Увеличили таймаут до 30 секунд, чтобы тяжелые архивы успевали сохраняться
+TimeoutStopSec=30
+KillMode=control-group
+
+# 1. Поднимаем сервер с технической сессией
+ExecStart=/usr/bin/tmux new-session -d -s systemd-init
+
+# 2. Менеджер восстанавливает сессии (Явный вызов bun из mise)
+ExecStartPost=%h/.local/share/mise/shims/bun %h/Hellkitchen/dotfile/bin/.config/bin/tmanager restore
+
+# 3. Менеджер сохраняет сессии перед выключением (Явный вызов bun из mise)
+ExecStop=%h/.local/share/mise/shims/bun %h/Hellkitchen/dotfile/bin/.config/bin/tmanager stop
+
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
