@@ -50,7 +50,7 @@
 - Исправление бага `tmux new-window` (окна создаются в $HOME вместо целевых папок).
 
 ### Phase 7: Security Hardening & GitHub Release
-**Status**: 🏃 In Progress
+**Status**: ✅ Complete
 **Objective**: Подготовить пакет к публикации, написать документацию и выложить на GitHub.
 **Requirements**: 
 - Удалить небезопасный экспорт глобального `$PATH` из `tmux.service`, оставив только директорию с `bun`.
